@@ -20,7 +20,8 @@ namespace net {
         BlockUse,
         InventorySync,
         Accept,
-        Confirm
+        Confirm,
+        ItemUse
     };
 
     export enum class ConnectionState {

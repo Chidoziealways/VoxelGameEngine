@@ -84,6 +84,10 @@ namespace mains {
                 debug_log_client(std::format("Session ID: {}", net->sessionID));
                 net::Network::SendPacket(level->player->id, level->player->network, net::ConfirmPacket {100}, ENET_PACKET_FLAG_RELIABLE, 0);
             } );
+
+            client_network->RegisterHandler<net::InventorySyncPacket>(net::PacketType::InventorySync, [](world::ClientLevel* level, net::InventorySyncPacket pkt) {
+                level->player->inventory->set_items(pkt.items);
+            });
             #pragma endregion
 
             auto title_screen = TitleScreen(window, renderer.get());

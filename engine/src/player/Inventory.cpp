@@ -37,6 +37,10 @@ namespace player {
             remove_item(current_item);
         }
 
+        void set_items(std::vector<uint32_t> items) {
+            this->items = items;
+        }
+
         void remove_item(uint32_t index) {
             items[index] = 0;
         }

@@ -7,7 +7,10 @@ export module engine.registry.BlockRegistry;
 import engine.block.Block;
 import std.compat;
 import engine.registry.Registry;
-
+import engine.registry.ItemRegistry;
+import engine.item.BlockItem;
+import engine.item.Item;
+import engine.resources.ResourceID;
 
 namespace registry {
     export class VOXELGAME_API BlockRegistry {
@@ -21,6 +24,12 @@ namespace registry {
             auto block = registry().registerObject(id, factory, [](block::Block* block, uint16_t id) {
                 block->intId = id;
             });
+            if (block.properties.has_item) {
+                ItemRegistry::register_item(id, [block, id] {
+                    return new item::BlockItem(item::ItemProperties()
+                    .set_id(resources::ResourceID::using_original_namespace(id), block)
+                });
+            }
             return block;
         }
         static inline block::Block* getBlock(uint16_t id) {

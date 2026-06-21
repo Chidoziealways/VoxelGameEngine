@@ -17,6 +17,8 @@ import engine;
 import net.Packets;
 import net.MoveInput;
 import vgserver.world.ServerLevel;
+import engine.item.Items;
+import engine.registry.ItemRegistry;
 
 import std.compat;
 
@@ -38,6 +40,7 @@ int main() {
     std::thread inputThread(console_thread);
     block::Blocks::init();
     entity::Entities::init();
+    item::Items::init();
     mods::ModLoader::load_mods();
     std::unique_ptr<net::NetworkServer> server = std::make_unique<net::NetworkServer>();
     std::unique_ptr<world::ServerLevel> level = std::make_unique<world::ServerLevel>(server.get());
@@ -91,6 +94,12 @@ int main() {
         auto pos = packet.pos;
         auto id = packet.id;
         level->set_block(pos.x, pos.y, pos.z, id);
+    });
+
+    server->RegisterHandler<net::ItemUsePacket>(net::PacketType::ItemUse, [](player::ServerPlayer* player, net::ItemUsePacket packet) {
+        auto itemId = packet.item_id;
+        auto* item = ItemRegistry::get_item(itemId);
+        item->use(dynamic_cast<world::ServerLevel*>(player->get_level()), player);
     });
 
 

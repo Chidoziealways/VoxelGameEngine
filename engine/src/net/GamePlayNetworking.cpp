@@ -29,6 +29,10 @@ namespace net {
         uint16_t id;
     };
 
+    export struct ItemUsePacket {
+        uint16_t item_id;
+    };
+
     export struct ChunkPacket {
         world::ChunkPos pos;
         uint16_t blocks[4096];
@@ -46,6 +50,11 @@ namespace net {
     export template<>
     struct PacketTraits<BreakPacket> {
         static constexpr PacketType type = PacketType::BlockBreak;
+    };
+
+    export template<>
+    struct PacketTraits<ItemUsePacket> {
+        static constexpr PacketType type = PacketType::ItemUse;
     };
 
     export template<>
@@ -281,6 +290,19 @@ namespace net {
         static InventorySyncPacket decode(Buffer& buf) {
             InventorySyncPacket packet;
             packet.items = StreamCodec<std::vector<uint32_t>>::decode(buf);
+            return packet;
+        }
+    };
+
+    export template<>
+    struct VOXELGAME_API StreamCodec<ItemUsePacket> {
+        static void encode(std::vector<uint8_t>& buf, const ItemUsePacket& val) {
+            StreamCodec<uint16_t>::encode(buf, val.item_id);
+        }
+
+        static ItemUsePacket decode(Buffer& buf) {
+            ItemUsePacket packet {};
+            packet.item_id = StreamCodec<uint16_t>::decode(buf);
             return packet;
         }
     };

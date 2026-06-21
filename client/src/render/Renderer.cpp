@@ -211,7 +211,9 @@ namespace render {
             CloseHandle(fenceEvent);
         }
 
-        void Render(std::vector<world::RenderChunk*> chunks, std::vector<entity::Entity*> entities, player::camera::Camera* camera, FLOAT[4] clearColor = {0.0f, 0.0f, 0.0f, 1.0f};) {
+        void Render(const std::vector<world::RenderChunk*>& chunks, const std::vector<entity::Entity*>& entities, player::camera::Camera* camera, const FLOAT* clearColor = nullptr) {
+            static constexpr FLOAT defaultClearColor[4] = {1,0,0,1};
+            if (!clearColor) clearColor = defaultClearColor;
             //DebugLog(std::format(L"Camera Pos: {}, {}, {}\n", camera->pos.x, camera->pos.y, camera->pos.z));
             glm::mat4 view;
             if (camera)
@@ -227,9 +229,10 @@ namespace render {
 
             //gui_renderer->set_screen_size(width, height);
 
-            glm::mat4 projection = glm::perspectiveLH_ZO(
+            glm::mat4 projection = glm::perspectiveFovLH_ZO(
                 glm::radians(70.0f),
-                static_cast<float>(width)/static_cast<float>(height),
+                static_cast<float>(width),
+                static_cast<float>(height),
                 0.1f,
                 1000.0f);
 

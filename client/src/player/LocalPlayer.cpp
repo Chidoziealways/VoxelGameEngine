@@ -105,29 +105,37 @@ namespace player {
                 //network->SendPacket(packet);
                 net::Network::SendPacket(this->id, this->network, packet);
             }
+            bool shift = glfwGetKey(win, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS;
             if (Input::is_mouse_button_down(win, GLFW_MOUSE_BUTTON_RIGHT)) {
-                auto hit = raycast(this->cam->pos, this->cam->forward, 5.0f, levell);
-                auto pos = world::BlockPos {hit.x,hit.y,hit.z};
-                auto b_id = level->get_block(pos.x,pos.y,pos.z);
-                auto* block = block::Blocks::getBlock(b_id);
-                switch (block->use(levell, pos, this)) {
-                    case player::interact::InteractionResult::SUCCESS : {
-                        net::UsePacket packet;
-                        packet.pos = pos;
-                        //network->SendPacket(packet);
-                        net::Network::SendPacket(this->id, this->network, packet);
-                        break;
+                if (!shift) {
+                    auto hit = raycast(this->cam->pos, this->cam->forward, 5.0f, levell);
+                    auto pos = world::BlockPos {hit.x,hit.y,hit.z};
+                    auto b_id = level->get_block(pos.x,pos.y,pos.z);
+                    auto* block = block::Blocks::getBlock(b_id);
+                    switch (block->use(levell, pos, this)) {
+                        case player::interact::InteractionResult::SUCCESS : {
+                            net::UsePacket packet;
+                            packet.pos = pos;
+                            //network->SendPacket(packet);
+                            net::Network::SendPacket(this->id, this->network, packet);
+                            break;
+                        }
+                        case interact::InteractionResult::FAIL :
+                        case player::interact::InteractionResult::PASS : {
+                            net::ItemUsePacket packet;
+                            auto* current_item = this->inventory->get_current_item();
+                            packet.item_id = current_item->intId;
+                            net::Network::SendPacket(this->id, this->network, packet);
+
+                            break;
+                        }
+                        default: std::cout <<"RAR\n";
                     }
-                    case player::interact::InteractionResult::PASS : {
-                        net::PlacePacket packet;
-                        auto place_pos = world::BlockPos {pos.x + hit.nx, pos.y + hit.ny, pos.z + hit.nz};
-                        packet.pos = place_pos;
-                        packet.id = 0;
-                        auto* current_item = this->inventory->get_current_item();
-                        level->set_block(place_pos.x, place_pos.y, place_pos.z, current_item->intId);
-                        break;
-                    }
-                    default: std::cout <<"RAR\n";
+                } else {
+                    net::ItemUsePacket packet;
+                    auto* current_item = this->inventory->get_current_item();
+                    packet.item_id = current_item->intId;
+                    net::Network::SendPacket(this->id, this->network, packet);
                 }
             }
             //DebugLog(std::format(L"Input Forward: {}, Right: {}\n", this->input.forward, this->input.right));

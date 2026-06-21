@@ -8,6 +8,9 @@ export module engine.item.Item;
 
 import std.compat;
 import engine.resources.ResourceID;
+import engine.player.interact.InteractionResult;
+import engine.world.Level;
+import engine.player.Player;
 
 namespace item {
     export class VOXELGAME_API ItemProperties {
@@ -26,5 +29,8 @@ namespace item {
         uint16_t intId = 0;
         Item(ItemProperties properties) : properties(properties) {}
         virtual ~Item() {}
+        virtual player::interact::InteractionResult use(world::Level* level, player::Player* player) {
+            return player::interact::InteractionResult::PASS;
+        }
     };
 }

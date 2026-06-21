@@ -193,16 +193,16 @@ namespace render {
             CheckSucceeded(hresult);
 
             mvpData->world = glm::transpose(world);
-            // for (int r = 0; r < 4; r++) {
-            //     std::println("{}, {}, {}, {}",
-            //         view[0][r],
-            //         view[1][r],
-            //         view[2][r],
-            //         view[3][r]
-            //         );
-            // }
             mvpData->view = glm::transpose(view);
             mvpData->projection = glm::transpose(projection);
+            for (int r = 0; r < 4; r++) {
+                std::println("{}, {}, {}, {}",
+                    projection[0][r],
+                    projection[1][r],
+                    projection[2][r],
+                    projection[3][r]
+                    );
+            }
 #pragma endregion
 
             cmd->SetPipelineState(pipelineState);
