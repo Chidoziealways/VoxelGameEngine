@@ -57,7 +57,7 @@ namespace player {
             Input::lastX = Input::x;
             Input::lastY = Input::y;
 
-            constexpr float sensitivity = 0.002f;
+            constexpr float sensitivity = 0.02f;
 
             cam->yaw += static_cast<float>(delta_x) * sensitivity;
             cam->pitch -= static_cast<float>(delta_y) * sensitivity;

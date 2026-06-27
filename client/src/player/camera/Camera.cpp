@@ -31,6 +31,7 @@ namespace player::camera {
             forward = glm::normalize(forward);
             auto right = glm::normalize(glm::cross({0.0f,1.0f,0.0f}, forward));
             up = glm::cross(forward, right);
+            std::println("Forward X: {}, Y: {}, Z: {}", forward.x, forward.y, forward.z);
         }
 
         [[nodiscard]] glm::mat4 getViewMatrix() const {

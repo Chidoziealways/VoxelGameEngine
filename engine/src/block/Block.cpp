@@ -17,7 +17,6 @@ namespace block {
         resources::ResourceID res_id = resources::ResourceID::using_original_namespace("air");
     public:
         bool is_solid = true;
-        bool has_item = true;
         BlockProperties() {}
         ~BlockProperties() {
         }
@@ -40,10 +39,6 @@ namespace block {
         }
         BlockProperties& set_is_solid(bool is) {
             this->is_solid = is;
-            return *this;
-        }
-        BlockProperties& set_has_item(bool has) {
-            this->has_item = has;
             return *this;
         }
     };

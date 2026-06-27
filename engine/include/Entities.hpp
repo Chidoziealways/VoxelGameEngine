@@ -1,13 +1,9 @@
 ﻿//
 // Created by Hanzo on 5/21/2026.
 //
-
-module;
+#pragma once
 #include <glm/vec3.hpp>
-export module engine.entity.Entities;
-
 #include "VoxelGameExports.h"
-
 import engine.registry.EntityRegistry;
 import engine.entity.EntityType;
 import engine.entity.Entity;
@@ -18,7 +14,7 @@ import engine.entity.custom.TestEntity;
 using namespace registry;
 
 namespace entity {
-    export class VOXELGAME_API Entities {
+    class Entities {
     public:
         static inline EntityType<custom::TestEntity>* TEST = nullptr;
         static void init() {

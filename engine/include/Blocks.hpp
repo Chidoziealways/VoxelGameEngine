@@ -4,6 +4,7 @@
 
 //export module engine.block.Blocks;
 //#include "VoxelGameExports.h"
+#pragma once
 import engine.registry.BlockRegistry;
 import engine.block.Block;
 import std.compat;

@@ -31,6 +31,7 @@ import vgclient.mains.TitleScreen;
 import vgclient.mains.WorldSelectScreen;
 import vgclient.model.ModelLoader;
 import engine;
+#include "Items.hpp"
 
 namespace mains {
     export class VoxelGame {
@@ -46,6 +47,7 @@ namespace mains {
             #pragma region Init
             block::Blocks::init();
             entity::Entities::init();
+            item::Items::init();
             mods::ModLoader::load_mods();
             renderer = std::make_unique<render::Renderer>(width, height, hwnd);
             client_network = std::make_unique<net::NetworkClient>();

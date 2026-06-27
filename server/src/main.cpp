@@ -17,7 +17,7 @@ import engine;
 import net.Packets;
 import net.MoveInput;
 import vgserver.world.ServerLevel;
-import engine.item.Items;
+#include "Items.hpp"
 import engine.registry.ItemRegistry;
 
 import std.compat;
