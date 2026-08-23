@@ -4,7 +4,7 @@
 
 module;
 #include <cstdlib>
-export module engine.player.Player;
+export module engine.player:Player;
 
 #include "VoxelGameExports.h"
 import engine.glm;

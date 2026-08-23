@@ -3,12 +3,12 @@
 //
 module;
 #include <glm/glm.hpp>
-export module engine.item.BlockItem;
+export module engine.item:BlockItem;
 
 #include "VoxelGameExports.h"
 
 import std;
-import engine.item.Item;
+import :Item;
 import engine.block.Block;
 import engine.player.interact.InteractionResult;
 import engine.world.Level;
@@ -24,7 +24,7 @@ namespace item {
 
         }
 
-        player::interact::InteractionResult use(world::Level *level, player::Player *player) override {
+        player::interact::InteractionResult use(world::Level *level, player::Player *player)  {
             if (!level->isClient()) {
                 auto hit = raycast(player->position, {0.0f, 0.0f, 1.0f}, 5.0f, level);
                 auto pos = world::BlockPos {hit.x,hit.y,hit.z};

@@ -2,7 +2,7 @@
 // Created by Hanzo on 5/20/2026.
 //
 
-export module engine.world.Level;
+export module engine.world:Level;
 
 #include "Constants.h"
 #include "VoxelGameExports.h"

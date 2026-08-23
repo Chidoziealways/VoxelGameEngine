@@ -2,16 +2,20 @@
 // Created by Hanzo on 5/26/2026.
 //
 
-export module engine.item.Item;
+export module engine.item:Item;
 
 #include "VoxelGameExports.h"
 
 import std.compat;
 import engine.resources.ResourceID;
 import engine.player.interact.InteractionResult;
-import engine.world.Level;
-import engine.player.Player;
+namespace world {
+    class Level;
+}
 
+namespace player {
+    class Player;
+}
 namespace item {
     export class VOXELGAME_API ItemProperties {
         resources::ResourceID id = resources::ResourceID::using_original_namespace("");
